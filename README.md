@@ -1,5 +1,25 @@
 # Bramble
 
+> ## Fork notice
+>
+> This is a **personal-use fork** of [bramble-sh/bramble](https://github.com/bramble-sh/bramble),
+> maintained by [Windshift](https://github.com/Windshiftapp) for internal use. It is **not**
+> affiliated with, endorsed by, or supported by the upstream project or its maintainers.
+>
+> **Why it exists:** to build and sign the iOS app under our own Apple Developer team
+> (`3QGSY282S5`) and ship it to our TestFlight, so the binary we run is one we built from a
+> pinned commit instead of the App Store build, whose updates cannot be verified against source.
+> See [FORK.md](FORK.md) for the exact changes and how to build it.
+>
+> **What changed from upstream:** only the iOS app's bundle identifiers, development team, App
+> Group, keychain access group and entitlements, plus a TestFlight upload path under
+> `clients/mobile/ios/`. The crypto, vault format, sync and autofill logic are untouched.
+>
+> **Keeping up with upstream:** `git fetch upstream && git merge upstream/main`.
+>
+> Upstream project: <https://github.com/bramble-sh/bramble> · Upstream license: GPL-3.0 (with the
+> app-store additional permission). This fork stays under the same license.
+
 [![Matrix](https://img.shields.io/badge/Matrix-%23general%3Abramble.sh-000000?logo=matrix&logoColor=white&style=flat-square)](https://matrix.to/#/%23general:bramble.sh)
 [![Android version](https://img.shields.io/endpoint?url=https%3A%2F%2Fbramble.sh%2Fapi%2Fversion%2Fandroid)](https://bramble.sh/latest/android)
 [![Android downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fbramble.sh%2Fapi%2Fdownloads%2Fandroid)](https://bramble.sh/latest/android)

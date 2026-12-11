@@ -13,3 +13,6 @@ App/App/capacitor.config.json
 App/App/config.xml
 App/App.ipa
 App/App*.zip
+
+# Local App Store Connect key for `make testflight` (see .env.example)
+.env

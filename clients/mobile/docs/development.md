@@ -194,7 +194,7 @@ and `AppDelegate` writes a dummy value to the App Group, so **replace/remove it 
 shipping build**. Hard-won setup notes:
 
 - **App Group is the app<->extension channel.** Both `App/App.entitlements` and
-  `AutoFillProbe/AutoFillProbe.entitlements` declare `group.app.bramble.mobile`; the app
+  `AutoFillProbe/AutoFillProbe.entitlements` declare `group.site.realigned.windshift.bramble` (this fork's App Group); the app
   writes with native `UserDefaults(suiteName:)` (Capacitor Preferences can't write to a
   group). The extension reads the same container.
 - **The AutoFill capability is restricted** — it needs real provisioning, not ad-hoc.
@@ -287,7 +287,7 @@ and adds `NativeCrypto.swift` + `AutofillBridge.swift` to the App). Re-run it af
 - **Autofill:** the main app's `setIndex` encrypts each password under the VEK and pushes
   (service, username, recordId, encrypted secret) to the shared App Group + `ASCredentialIdentityStore`
   (`AutofillBridge`). The extension reads the biometric-gated VEK from a **shared Keychain access group**
-  (`BHGR3PP64J.app.bramble.mobile.shared`, in both entitlements + BiometricVault's queries) and decrypts on
+  (`3QGSY282S5.site.realigned.windshift.bramble.shared`, in both entitlements + BiometricVault's queries) and decrypts on
   selection. Passwords are never written to the App Group in cleartext.
 - **On-device firsts:** because the VEK Keychain item moved to the shared access group, **re-enable
   biometric once** (the old item won't be found), and **enable Bramble under Settings > Passwords >
@@ -337,8 +337,8 @@ plutil -extract NSExtension.NSExtensionAttributes.ASCredentialProviderExtensionC
 Quirk 13 says the Settings AutoFill toggle is device-only. The registration half is reachable from
 the CLI:
 ```bash
-xcrun simctl spawn <udid> pluginkit -e use -i app.bramble.mobile.AutoFillProbe   # blank -> "+"
-xcrun simctl spawn <udid> pluginkit -m -vvv -i app.bramble.mobile.AutoFillProbe  # inspect the record
+xcrun simctl spawn <udid> pluginkit -e use -i site.realigned.windshift.bramble.AutoFillProbe   # blank -> "+"
+xcrun simctl spawn <udid> pluginkit -m -vvv -i site.realigned.windshift.bramble.AutoFillProbe  # inspect the record
 ```
 Only the flag flip is verified, not that AuthenticationServices honours it for live fill or for the
 credential-exchange picker; `pluginkit` does not surface the extension's declared capabilities either.
@@ -412,8 +412,8 @@ codesign -d --entitlements :- App.app | plutil -p -
 security cms -D -i App.app/embedded.mobileprovision | plutil -p - | sed -n '/"Entitlements"/,/^  }/p'
 ```
 
-The profile's `keychain-access-groups` is `BHGR3PP64J.*`, which covers the hardcoded
-`BHGR3PP64J.app.bramble.mobile.shared` the app requests.
+The profile's `keychain-access-groups` is `3QGSY282S5.*`, which covers the hardcoded
+`3QGSY282S5.site.realigned.windshift.bramble.shared` the app requests.
 
 Two things still surprise: `devicectl device process launch` fails with "invalid code signature,
 inadequate entitlements or its profile has not been explicitly trusted", and no *Developer App*

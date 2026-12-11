@@ -17,11 +17,11 @@ require "json"
 default_platform(:ios)
 
 REPO = `git rev-parse --show-toplevel`.strip
-BUNDLE_ID = "app.bramble.mobile"
+BUNDLE_ID = "site.realigned.windshift.bramble"
 # The autofill credential provider ships inside the app and is signed separately, so every
 # signing step here is two steps. Its entitlements (app group, shared keychain group) are why
 # a release cannot simply sign the app target and be done.
-PROBE_ID = "app.bramble.mobile.AutoFillProbe"
+PROBE_ID = "site.realigned.windshift.bramble.AutoFillProbe"
 # From the Appfile rather than a second copy of the string.
 TEAM_ID = CredentialsManager::AppfileConfig.try_fetch_value(:team_id)
 # This folder is the REPO ROOT fastlane, not the iOS project's: fastlane's supply layout puts the

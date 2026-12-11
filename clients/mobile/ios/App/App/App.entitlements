@@ -2,19 +2,21 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>com.apple.developer.associated-domains</key>
-	<array>
-		<string>webcredentials:bramble.sh</string>
-	</array>
+	<!-- Upstream declares webcredentials:bramble.sh for security-key (WebAuthn PRF) vault unlock.
+	     This fork does not control bramble.sh, so the OS would never associate the domain and the
+	     entitlement would do nothing. Omitted deliberately: unlock on iOS is by master password or
+	     biometrics. To restore security-key unlock, run your own domain with an
+	     apple-app-site-association file, add webcredentials:<domain> here, and change UNLOCK_RP_ID
+	     in packages/core/src/vault/reserved-rp.ts to match. -->
 	<key>com.apple.developer.authentication-services.autofill-credential-provider</key>
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.app.bramble.mobile</string>
+		<string>group.site.realigned.windshift.bramble</string>
 	</array>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)app.bramble.mobile.shared</string>
+		<string>$(AppIdentifierPrefix)site.realigned.windshift.bramble.shared</string>
 	</array>
 </dict>
 </plist>

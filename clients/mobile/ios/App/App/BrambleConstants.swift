@@ -8,15 +8,16 @@ import Security
 // Keychain access group also appear in the .entitlements files and must agree with them.
 enum BrambleVault {
 	// App Group container shared by the app and the AutoFill extension.
-	static let appGroup = "group.app.bramble.mobile"
+	static let appGroup = "group.site.realigned.windshift.bramble"
 	// Shared Keychain access group, shared by the app and the AutoFill extension. This MUST equal
-	// the resolved keychain-access-groups entitlement ($(AppIdentifierPrefix)app.bramble.mobile.shared)
+	// the resolved keychain-access-groups entitlement
+	// ($(AppIdentifierPrefix)site.realigned.windshift.bramble.shared)
 	// so both targets address the same item. Hardcoded to the signing team's App ID Prefix:
 	// resolving it at runtime via a Keychain probe proved unreliable (the probe's own group-less
 	// read fails to find its item on device, so it returned an un-prefixed group and the write hit
 	// errSecMissingEntitlement / -34018). Verified against `codesign -d --entitlements` on the
 	// archive. If the signing team ever changes, update this to match the new $(AppIdentifierPrefix).
-	static let accessGroup = "BHGR3PP64J.app.bramble.mobile.shared"
+	static let accessGroup = "3QGSY282S5.site.realigned.windshift.bramble.shared"
 
 	// Keychain item: the biometric-gated VEK cache (BiometricVault writes, extension reads).
 	static let biometricService = "app.bramble.mobile.biometric-vault"
