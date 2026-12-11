@@ -59,9 +59,30 @@ To restore it, run your own domain with an `apple-app-site-association` file, ad
 
 ## Build and ship to TestFlight
 
-Prerequisites: Xcode 26.4 (the app calls AuthenticationServices APIs only in the 26.4 SDK), Node
-24, pnpm 10.33, Rust 1.95 with the iOS targets, wasm-pack 0.13.1. The Windshift App Store Connect
-key goes in `clients/mobile/ios/.env` (copy `.env.example`); the file is gitignored.
+Prerequisites, matched to the versions CI pins:
+
+- **Xcode 26.4 or newer.** 26.3 does not compile the app: it calls
+  `ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest.prf`, which only exists in the
+  26.4 SDK. Install with `xcodes install 26.4` (or the App Store). The build scripts fall back to
+  `/Applications/Xcode.app` via `DEVELOPER_DIR`, so `xcode-select` pointing at the Command Line
+  Tools is fine.
+- **Node 24 and pnpm 10.33** — pinned in `mise.toml`; `mise install` in the repo provides both.
+- **Rust 1.95.0 via rustup**, with the iOS and wasm targets:
+  ```sh
+  rustup toolchain install 1.95.0 --component rustfmt clippy
+  rustup target add --toolchain 1.95.0 aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios wasm32-unknown-unknown
+  ```
+- **wasm-pack 0.13.1.** On Apple silicon the prebuilt binary is x86_64 only (runs under Rosetta):
+  ```sh
+  curl -sSfL https://github.com/rustwasm/wasm-pack/releases/download/v0.13.1/wasm-pack-v0.13.1-x86_64-apple-darwin.tar.gz | tar xz
+  install -m 0755 wasm-pack-v0.13.1-x86_64-apple-darwin/wasm-pack ~/.cargo/bin/
+  ```
+- `~/.cargo/bin` must precede Homebrew's rust on `PATH`: rustup's `cargo` honors
+  `rust-toolchain.toml` (1.95.0), Homebrew's `rustc` does not. `scripts/upload-testflight.sh`
+  prepends it for the build.
+
+The Windshift App Store Connect key goes in `clients/mobile/ios/.env` (copy `.env.example`); the
+file is gitignored, as is `*.p8`.
 
 ```sh
 cd clients/mobile/ios

@@ -43,6 +43,12 @@ repo_dir="$(cd "$ios_dir/../../.." && pwd)"
 project="$ios_dir/App/App.xcodeproj"
 bundle_id="site.realigned.windshift.bramble"
 
+# The Rust core builds with rustup's pinned toolchain (rust-toolchain.toml), not a
+# Homebrew rustc. Put ~/.cargo/bin first so cargo/rustup/wasm-pack resolve there.
+if [[ -d "$HOME/.cargo/bin" ]]; then
+    export PATH="$HOME/.cargo/bin:$PATH"
+fi
+
 if [[ -z "${DEVELOPER_DIR:-}" ]]; then
     selected_xcode="$(xcode-select -p 2>/dev/null || true)"
     default_xcode="/Applications/Xcode.app/Contents/Developer"
