@@ -16,3 +16,4 @@ App/App*.zip
 
 # Local App Store Connect key for `make testflight` (see .env.example)
 .env
+*.p8
